@@ -7,17 +7,16 @@
 #include <iostream>
 #include <sstream>
 
-Studentas::Studentas() : vardas_(""), pavarde_(""), paz_(), exam_(0), galutinis_vid_(0), galutinis_med_(0) {}
+Studentas::Studentas() : Zmogus(), paz_(), exam_(0), galutinis_vid_(0), galutinis_med_(0) {}
 
 Studentas::Studentas(std::istream& is)
-    : vardas_(""), pavarde_(""), paz_(), exam_(0), galutinis_vid_(0.0), galutinis_med_(0.0) {
+    : Zmogus(), paz_(), exam_(0), galutinis_vid_(0.0), galutinis_med_(0.0) {
     is >> *this;
 }
 
 // Kopijavimo konstruktorius
 Studentas::Studentas(const Studentas& other)
-    : vardas_(other.vardas_),
-      pavarde_(other.pavarde_),
+    : Zmogus(other),
       paz_(other.paz_),
       exam_(other.exam_),
       galutinis_vid_(other.galutinis_vid_),
@@ -30,8 +29,7 @@ Studentas& Studentas::operator=(const Studentas& other) {
         return *this;
     }
 
-    vardas_ = other.vardas_;
-    pavarde_ = other.pavarde_;
+    Zmogus::operator=(other);
     paz_ = other.paz_;
     exam_ = other.exam_;
     galutinis_vid_ = other.galutinis_vid_;
@@ -42,10 +40,16 @@ Studentas& Studentas::operator=(const Studentas& other) {
 
 // Destruktorius
 Studentas::~Studentas() {
+    vardas_.clear();
+    pavarde_.clear();
     paz_.clear();
     exam_ = 0;
     galutinis_vid_ = 0.0;
     galutinis_med_ = 0.0;
+}
+
+void Studentas::informacija() const {
+    std::cout << "Studentas: " << vardas_ << " " << pavarde_ << "\n";
 }
 
 void Studentas::skaiciuotiGalutinius() {
