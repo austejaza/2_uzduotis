@@ -309,6 +309,9 @@ int main() {
                 std::cin >> v >> p;
                 A.nustatytiVarda(v);
                 A.nustatytiPavarde(p);
+                
+                const Zmogus* z_ptr = &A;
+                z_ptr->informacija();
 
                 std::cout << "Pasirinkite pazymiu ivedimo buda:\n";
                 std::cout << "1 - Ivesti pazymius rankiniu budu\n";
