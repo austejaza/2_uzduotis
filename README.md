@@ -19,4 +19,3 @@ Programa skirta studentų namų darbų ir egzamino rezultatų apdorojimui, galut
 
 ## Išvada
 Prie 100 000 įrašų `v1.5` išlaiko panašią spartą kaip ankstesnės versijos, o su `std::list` (1.024 s) veikia net greičiau nei `v1.0` (`struct`) su `std::vector` (1.070 s).
-```[cite: 4, 9, 10]
