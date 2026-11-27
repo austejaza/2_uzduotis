@@ -86,7 +86,7 @@ int main() {
 
         string eilute;
         std::getline(fd1, eilute);
-        while (A.readStudent(fd1)) {
+        while (fd1 >> A) {
             sarasas_v.push_back(A);
         }
         fd1.close();
@@ -98,7 +98,7 @@ int main() {
 
         std::ifstream fd2(failo_pavadinimas);
         std::getline(fd2, eilute);
-        while (A.readStudent(fd2)) {
+        while (fd2 >> A) {
             sarasas_l.push_back(A);
         }
         fd2.close();
@@ -291,7 +291,7 @@ int main() {
 
             string eilute;
             std::getline(fd, eilute);
-            while (A.readStudent(fd)) {
+            while (fd >> A) {
                 sarasas.push_back(A);
             }
             fd.close();
@@ -356,31 +356,33 @@ int main() {
                 A.nustatytiGalutinius(0.4 * vid + 0.6 * A.egzaminas(), 0.4 * med + 0.6 * A.egzaminas());
 
                 sarasas.push_back(A);
+
+                Studentas kopija_priskyrimu;
+                kopija_priskyrimu = A;
+                Studentas kopija_konstruktoriumi(A);
             }
         }
 
         std::cout << "\nPasirinkite skaiciavimo buda isvedimui:\n";
         std::cout << "1 - Skaiciuoti pagal Vidurki\n";
         std::cout << "2 - Skaiciuoti pagal Mediana\n";
-        int pasirinkimas = ivestiSkaiciu("Pasirinkimas (1-2): ");
+        std::cout << "3 - Skaiciuoti pagal Mediana ir Vidurki\n";
+        int pasirinkimas = ivestiSkaiciu("Pasirinkimas (1-3): ");
 ;
         std::cout << std::left << std::setw(15) << "Vardas"
                   << std::setw(15) << "Pavarde";
         if (pasirinkimas == 1) {
             std::cout << std::setw(20) << "Galutinis (Vid.)" << "\n";
-        } else {
+        } else if (pasirinkimas == 2){
             std::cout << std::setw(20) << "Galutinis (Med.)" << "\n";
+        } else {
+            std::cout << std::setw(20) << "Galutinis (Vid.)"
+                  << std::setw(20) << "Galutinis (Med.)" << "\n";
         }
-        std::cout << string(50, '-') << "\n";
+        std::cout << string(70, '-') << "\n";
 
         for (const auto &s : sarasas) {
-            std::cout << std::left << std::setw(15) << s.vardas()
-                      << std::setw(15) << s.pavarde();
-            if (pasirinkimas == 1) {
-                std::cout << std::setw(20) << std::fixed << std::setprecision(2) << s.galutinisVidurkis() << "\n";
-            } else {
-                std::cout << std::setw(20) << std::fixed << std::setprecision(2) << s.galutineMediana() << "\n";
-            }
+            printas(s, pasirinkimas);
         }
 
         vector<Studentas> vargsiukai;
