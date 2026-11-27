@@ -4,7 +4,7 @@ Programa skirta studentų namų darbų ir egzamino rezultatų apdorojimui, galut
 
 ## Kas naujo `v1.5`
 - Sukurta abstrakti bazinė klasė `Zmogus` su grynai virtualiu metodu `informacija() const = 0` (tiesiogiai kurti `Zmogus` objektų negalima).
-- Klasė `Studentas` padaryta išvestine iš `Zmogus` ir palaiko *Rule of Three* (kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius).
+- Klasė `Studentas` padaryta išvestine iš `Zmogus` ir palaiko *Rule of Three*.
 - Išlaikyta `v1.2` veikimo logika ir pademonstruotas bazinės klasės `Zmogus` rodyklės naudojimas.
 
 ## Versijų palyginimas (100 000 įrašų)
