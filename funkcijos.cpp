@@ -29,8 +29,7 @@ void printas(const Studentas& s, int pasirinkimas) {
     } else if (pasirinkimas == 2) {
         std::cout << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutineMediana() << "\n";
     } else {
-        std::cout << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutinisVidurkis()
-                  << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutineMediana() << "\n";
+        std::cout << s << "\n";
     }
 }
 
@@ -60,8 +59,7 @@ void isvestiIFaila(const std::string& failo_pavadinimas, const std::vector<Stude
         } else if (pasirinkimas == 2) {
             fr << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutineMediana() << "\n";
         } else {
-            fr << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutinisVidurkis()
-               << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutineMediana() << "\n";
+            fr << s << "\n";
         }
     }
     fr.close();
@@ -92,8 +90,7 @@ void isvestiIFaila(const std::string& failo_pavadinimas, const std::list<Student
         } else if (pasirinkimas == 2) {
             fr << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutineMediana() << "\n";
         } else {
-            fr << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutinisVidurkis()
-               << std::right << std::setw(18) << std::fixed << std::setprecision(2) << s.galutineMediana() << "\n";
+            fr << s << "\n";
         }
     }
     fr.close();
