@@ -17,6 +17,8 @@ public:
     // konstruktoriai ir desktruktorius
     Studentas();
     Studentas(std::istream& is);
+    Studentas(const Studentas& other);
+    Studentas& operator=(const Studentas& other);
     ~Studentas();
 
     // geteriai
@@ -40,7 +42,9 @@ public:
 
     void skaiciuotiGalutinius();
 
-    std::istream& readStudent(std::istream& is);
+    friend std::istream& operator>>(std::istream& is, Studentas& s);
+    friend std::ostream& operator<<(std::ostream& os, const Studentas& s);
+
 };
 
 float Mediana(std::vector<int> paz);
