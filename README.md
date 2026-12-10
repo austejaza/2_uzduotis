@@ -1,21 +1,33 @@
-# Programos veikimo spartos analizė (`v1.5`)
+# Programa apdorojanti studentų pažymių duomenis (v2.0)
 
 Programa skirta studentų namų darbų ir egzamino rezultatų apdorojimui, galutinio balo skaičiavimui bei studentų rūšiavimui į „vargšiukus“ ir „kietiakus“.
 
-## Kas naujo `v1.5`
-- Sukurta abstrakti bazinė klasė `Zmogus` su grynai virtualiu metodu `informacija() const = 0` (tiesiogiai kurti `Zmogus` objektų negalima).
-- Klasė `Studentas` padaryta išvestine iš `Zmogus` ir palaiko *Rule of Three*.
-- Išlaikyta `v1.2` veikimo logika ir pademonstruotas bazinės klasės `Zmogus` rodyklės naudojimas.
+## Kas naujo `v2.0`
+- **Dokumentacija:** sugeneruota Doxygen HTML dokumentacija aplanke `doxygen/`.
+- **Unit testai:** pridėti keli testai (`testai.cpp`) naudojant `doctest`.
 
-## Versijų palyginimas (100 000 įrašų)
+## Projekto struktūra
+* `main.cpp` – pagrindinė programos vykdymo logika.
+* `studentas.h`, `studentas.cpp` – `Zmogus` ir `Studentas` klasių aprašymas ir realizacija.
+* `funkcijos.h`, `funkcijos.cpp` – pagalbinės funkcijos (įvestis, failų generavimas, išvedimas, mediana).
+* `Makefile` – programos kompiliavimo ir valymo taisyklės.
+* `Doxyfile` ir `doxygen/` – Doxygen konfigūracija ir sugeneruota HTML dokumentacija.
+* `testai.cpp` ir `doctest.h` – unit testai ir testavimo karkasas.
 
-| Įrašų kiekis | Versija / Konteineris | Nuskaitymas (s) | Rūšiavimas / Skaidymas (s) | Išvedimas (s) | Bendras laikas (s) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **100 000** | **v1.0** (`struct`, `std::vector`) | 0.543 | 0.280 | 0.247 | **1.070** |
-| | **v1.1** (`class`, `std::vector`) | 0.625 | 0.530 | 0.228 | **1.383** |
-| | **v1.5** (`std::vector`, 1 str.) | 0.581 | 0.692 | 0.299 | **1.572** |
-| | **v1.5** (`std::vector`, `std::partition`) | 0.581 | 0.610 | 0.299 | **1.490** |
-| | **v1.5** (`std::list`, 1 str.) | 0.535 | 0.182 | 0.307 | **1.024** |
+## Kompiliavimas ir paleidimas
+1. Sukompiliuokite programą:
+   mingw32-make
+2. Paleiskite programą:
+   ./programa.exe
+3. Išvalyti sukompiliuotą failą:
+   mingw32-make clean
 
-## Išvada
-Prie 100 000 įrašų `v1.5` išlaiko panašią spartą kaip ankstesnės versijos, o su `std::list` (1.024 s) veikia net greičiau nei `v1.0` (`struct`) su `std::vector` (1.070 s).
+## Unit testai
+
+Testai parašyti `testai.cpp` faile naudojant `doctest`. Jie tikrina atskiras funkcijas ir klasės veikimą nepaleidžiant visos programos.
+
+1. Sukompiliuokite testus (be `main.cpp`, kad nesidubliuotų `main` funkcija):
+   g++ -std=c++17 -Wall -Wextra testai.cpp studentas.cpp funkcijos.cpp -o testai.exe
+2. Paleiskite testus:
+   ./testai.exe
+   
