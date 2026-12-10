@@ -4,6 +4,7 @@
 #include <vector>
 #include <iostream>
 
+/// Abstrakti bazinė klasė.
 class Zmogus {
 protected:
     std::string vardas_;
@@ -34,6 +35,7 @@ public:
     virtual void informacija() const = 0;
 };
 
+/// Išvestinė klasė, sauganti studento įvertinimus.
 class Studentas : public Zmogus {
 private:
     std::vector<int> paz_;
