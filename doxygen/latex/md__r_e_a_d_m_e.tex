@@ -1,0 +1,24 @@
+\chapter{Programos veikimo spartos analizė ({\ttfamily v1.\+5}) }
+\hypertarget{md__r_e_a_d_m_e}{}\label{md__r_e_a_d_m_e}\index{Programos veikimo spartos analizė ($<$tt$>$v1.5$<$/tt$>$)@{Programos veikimo spartos analizė ($<$tt$>$v1.5$<$/tt$>$)}}
+\label{md__r_e_a_d_m_e_autotoc_md0}%
+\Hypertarget{md__r_e_a_d_m_e_autotoc_md0}%
+
+
+Programa skirta studentų namų darbų ir egzamino rezultatų apdorojimui, galutinio balo skaičiavimui bei studentų rūšiavimui į „vargšiukus“ ir „kietiakus“.\hypertarget{md__r_e_a_d_m_e_autotoc_md1}{}\doxysection{\texorpdfstring{Kas naujo {\ttfamily v1.\+5}}{Kas naujo {\ttfamily v1.\+5}}}\label{md__r_e_a_d_m_e_autotoc_md1}
+
+\begin{DoxyItemize}
+\item Sukurta abstrakti bazinė klasė {\ttfamily \doxylink{class_zmogus}{Zmogus}} su grynai virtualiu metodu {\ttfamily informacija() const = 0} (tiesiogiai kurti {\ttfamily \doxylink{class_zmogus}{Zmogus}} objektų negalima).
+\item Klasė {\ttfamily \doxylink{class_studentas}{Studentas}} padaryta išvestine iš {\ttfamily \doxylink{class_zmogus}{Zmogus}} ir palaiko {\itshape Rule of Three}.
+\item Išlaikyta {\ttfamily v1.\+2} veikimo logika ir pademonstruotas bazinės klasės {\ttfamily \doxylink{class_zmogus}{Zmogus}} rodyklės naudojimas.
+\end{DoxyItemize}\hypertarget{md__r_e_a_d_m_e_autotoc_md2}{}\doxysection{\texorpdfstring{Versijų palyginimas (100 000 įrašų)}{Versijų palyginimas (100 000 įrašų)}}\label{md__r_e_a_d_m_e_autotoc_md2}
+
+\begin{DoxyTable}{6}{}{}{1}
+\SetCell{bg=\tableheadbgcolor,font=\bfseries}Įrašų kiekis  &\SetCell{bg=\tableheadbgcolor,font=\bfseries}Versija / Konteineris  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Nuskaitymas (s)  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rūšiavimas / Skaidymas (s)  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Išvedimas (s)  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Bendras laikas (s)  \\
+{\bfseries{100 000}}  &{\bfseries{v1.\+0}} ({\ttfamily struct}, {\ttfamily std::\+vector})  &\SetCell{c}0.\+543  &\SetCell{c}0.\+280  &\SetCell{c}0.\+247  &\SetCell{c}{\bfseries{1.\+070}}  \\
+&{\bfseries{v1.\+1}} ({\ttfamily class}, {\ttfamily std::\+vector})  &\SetCell{c}0.\+625  &\SetCell{c}0.\+530  &\SetCell{c}0.\+228  &\SetCell{c}{\bfseries{1.\+383}}  \\
+&{\bfseries{v1.\+5}} ({\ttfamily std::\+vector}, 1 str.)  &\SetCell{c}0.\+581  &\SetCell{c}0.\+692  &\SetCell{c}0.\+299  &\SetCell{c}{\bfseries{1.\+572}}  \\
+&{\bfseries{v1.\+5}} ({\ttfamily std::\+vector}, {\ttfamily std::\+partition})  &\SetCell{c}0.\+581  &\SetCell{c}0.\+610  &\SetCell{c}0.\+299  &\SetCell{c}{\bfseries{1.\+490}}  \\
+&{\bfseries{v1.\+5}} ({\ttfamily std::\+list}, 1 str.)  &\SetCell{c}0.\+535  &\SetCell{c}0.\+182  &\SetCell{c}0.\+307  &\SetCell{c}{\bfseries{1.\+024}}  \\
+\end{DoxyTable}
+\hypertarget{md__r_e_a_d_m_e_autotoc_md3}{}\doxysection{\texorpdfstring{Išvada}{Išvada}}\label{md__r_e_a_d_m_e_autotoc_md3}
+Prie 100 000 įrašų {\ttfamily v1.\+5} išlaiko panašią spartą kaip ankstesnės versijos, o su {\ttfamily std::\+list} (1.\+024 s) veikia net greičiau nei {\ttfamily v1.\+0} ({\ttfamily struct}) su {\ttfamily std::\+vector} (1.\+070 s). 

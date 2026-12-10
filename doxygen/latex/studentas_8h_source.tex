@@ -1,0 +1,82 @@
+\doxysection{studentas.\+h}
+\hypertarget{studentas_8h_source}{}\label{studentas_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ STUDENTAS\_H\_INCLUDED}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ STUDENTAS\_H\_INCLUDED}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }Zmogus\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00010\ \ \ \ \ std::string\ vardas\_;}
+\DoxyCodeLine{00011\ \ \ \ \ std::string\ pavarde\_;}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ Zmogus()\ :\ vardas\_(\textcolor{stringliteral}{"{}"{}}),\ pavarde\_(\textcolor{stringliteral}{"{}"{}})\ \{\}}
+\DoxyCodeLine{00015\ \ \ \ \ Zmogus(\textcolor{keyword}{const}\ std::string\&\ vardas,\ \textcolor{keyword}{const}\ std::string\&\ pavarde)}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ :\ vardas\_(vardas),\ pavarde\_(pavarde)\ \{\}}
+\DoxyCodeLine{00017\ \ \ \ \ Zmogus(\textcolor{keyword}{const}\ Zmogus\&\ other)}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ :\ vardas\_(other.vardas\_),\ pavarde\_(other.pavarde\_)\ \{\}}
+\DoxyCodeLine{00019\ \ \ \ \ Zmogus\&\ operator=(\textcolor{keyword}{const}\ Zmogus\&\ other)\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{this}\ !=\ \&other)\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ vardas\_\ =\ other.vardas\_;}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \ \ \ \ pavarde\_\ =\ other.pavarde\_;}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{virtual}\ \string~Zmogus()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{inline}\ std::string\ vardas()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ vardas\_;\ \}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{inline}\ std::string\ pavarde()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ pavarde\_;\ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ nustatytiVarda(\textcolor{keyword}{const}\ std::string\&\ v)\ \{\ vardas\_\ =\ v;\ \}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ nustatytiPavarde(\textcolor{keyword}{const}\ std::string\&\ p)\ \{\ pavarde\_\ =\ p;\ \}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ Grynai\ virtualus\ metodas\ padaro\ klase\ abstrakcia\ (negalima\ kurti\ Zmogus\ objektu)}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ informacija()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{class\ }Studentas\ :\ \textcolor{keyword}{public}\ Zmogus\ \{}
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \ \ std::vector<int>\ paz\_;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ exam\_;}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{double}\ galutinis\_vid\_;}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{double}\ galutinis\_med\_;}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ konstruktoriai\ ir\ desktruktorius}}
+\DoxyCodeLine{00048\ \ \ \ \ Studentas();}
+\DoxyCodeLine{00049\ \ \ \ \ Studentas(std::istream\&\ is);}
+\DoxyCodeLine{00050\ \ \ \ \ Studentas(\textcolor{keyword}{const}\ Studentas\&\ other);}
+\DoxyCodeLine{00051\ \ \ \ \ Studentas\&\ operator=(\textcolor{keyword}{const}\ Studentas\&\ other);}
+\DoxyCodeLine{00052\ \ \ \ \ \string~Studentas()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ geteriai}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{inline}\ std::vector<int>\ pazymiai()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ paz\_;\ \}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ egzaminas()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ exam\_;\ \}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{double}\ galutinisVidurkis()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ galutinis\_vid\_;\ \}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{double}\ galutineMediana()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ galutinis\_med\_;\ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//seteriai}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ pridetiPazymi(\textcolor{keywordtype}{int}\ p)\ \{\ paz\_.push\_back(p);\ \}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ nustatytiEgzamina(\textcolor{keywordtype}{int}\ e)\ \{\ exam\_\ =\ e;\ \}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ isvalytiPazymius()\ \{\ paz\_.clear();\ \}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ nustatytiGalutinius(\textcolor{keywordtype}{double}\ vid,\ \textcolor{keywordtype}{double}\ med)\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ galutinis\_vid\_\ =\ vid;}
+\DoxyCodeLine{00066\ \ \ \ \ galutinis\_med\_\ =\ med;}
+\DoxyCodeLine{00067\ \}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{void}\ skaiciuotiGalutinius();}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{void}\ informacija()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{friend}\ std::istream\&\ operator>>(std::istream\&\ is,\ Studentas\&\ s);}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keyword}{friend}\ std::ostream\&\ operator<<(std::ostream\&\ os,\ \textcolor{keyword}{const}\ Studentas\&\ s);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{keywordtype}{float}\ Mediana(std::vector<int>\ paz);}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

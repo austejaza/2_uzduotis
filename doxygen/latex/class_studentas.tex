@@ -1,0 +1,116 @@
+\doxysection{Studentas Class Reference}
+\hypertarget{class_studentas}{}\label{class_studentas}\index{Studentas@{Studentas}}
+
+
+Išvestinė klasė, sauganti studento įvertinimus.  
+
+
+
+
+{\ttfamily \+\#include $<$studentas.\+h$>$}
+
+Inheritance diagram for Studentas:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_studentas}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_studentas_a00d6db6706f5e4182d3677ea4e90de61}\label{class_studentas_a00d6db6706f5e4182d3677ea4e90de61} 
+{\bfseries Studentas} (std::\+istream \&is)
+\item 
+\Hypertarget{class_studentas_aef0484fe46cf05746f8ffc0d083fcf3e}\label{class_studentas_aef0484fe46cf05746f8ffc0d083fcf3e} 
+{\bfseries Studentas} (const \doxymbox{\hyperlink{class_studentas}{Studentas}} \&other)
+\item 
+\Hypertarget{class_studentas_a25bcc531503d3bc490dab4a656e3b8e9}\label{class_studentas_a25bcc531503d3bc490dab4a656e3b8e9} 
+\doxymbox{\hyperlink{class_studentas}{Studentas}} \& {\bfseries operator=} (const \doxymbox{\hyperlink{class_studentas}{Studentas}} \&other)
+\item 
+\Hypertarget{class_studentas_a3cedcc989825ae64edb4771845b1301b}\label{class_studentas_a3cedcc989825ae64edb4771845b1301b} 
+std::\+vector$<$ int $>$ {\bfseries pazymiai} () const
+\item 
+\Hypertarget{class_studentas_a8ec75244e6c21cf5a6af9f6d02f20fa2}\label{class_studentas_a8ec75244e6c21cf5a6af9f6d02f20fa2} 
+int {\bfseries egzaminas} () const
+\item 
+\Hypertarget{class_studentas_ad9b7df44c251f1082a20df1767838b51}\label{class_studentas_ad9b7df44c251f1082a20df1767838b51} 
+double {\bfseries galutinis\+Vidurkis} () const
+\item 
+\Hypertarget{class_studentas_a54d5ae9ea6363176ea403449b3e10fd1}\label{class_studentas_a54d5ae9ea6363176ea403449b3e10fd1} 
+double {\bfseries galutine\+Mediana} () const
+\item 
+\Hypertarget{class_studentas_a0e3209ea08367bea222017b9dd364604}\label{class_studentas_a0e3209ea08367bea222017b9dd364604} 
+void {\bfseries prideti\+Pazymi} (int p)
+\item 
+\Hypertarget{class_studentas_a7d353de46b64ae8ee03f7e22dadd0fbc}\label{class_studentas_a7d353de46b64ae8ee03f7e22dadd0fbc} 
+void {\bfseries nustatyti\+Egzamina} (int e)
+\item 
+\Hypertarget{class_studentas_a46e4116458643bcc2df1702fc07f2383}\label{class_studentas_a46e4116458643bcc2df1702fc07f2383} 
+void {\bfseries isvalyti\+Pazymius} ()
+\item 
+\Hypertarget{class_studentas_ab5acf486b2f87988767f08b703b3cc5a}\label{class_studentas_ab5acf486b2f87988767f08b703b3cc5a} 
+void {\bfseries nustatyti\+Galutinius} (double vid, double med)
+\item 
+\Hypertarget{class_studentas_ae71ca0b356510d5c7bd1e46d99c1f390}\label{class_studentas_ae71ca0b356510d5c7bd1e46d99c1f390} 
+void {\bfseries skaiciuoti\+Galutinius} ()
+\item 
+void \doxymbox{\hyperlink{class_studentas_ad2e8a624618a6d49415f348bf0052a98}{informacija}} () const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_zmogus}{Zmogus}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Zmogus} (const std::\+string \&vardas, const std::\+string \&pavarde)
+\item 
+{\bfseries Zmogus} (const \doxymbox{\hyperlink{class_zmogus}{Zmogus}} \&other)
+\item 
+\doxymbox{\hyperlink{class_zmogus}{Zmogus}} \& {\bfseries operator=} (const \doxymbox{\hyperlink{class_zmogus}{Zmogus}} \&other)
+\item 
+std::\+string {\bfseries vardas} () const
+\item 
+std::\+string {\bfseries pavarde} () const
+\item 
+void {\bfseries nustatyti\+Varda} (const std::\+string \&v)
+\item 
+void {\bfseries nustatyti\+Pavarde} (const std::\+string \&p)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_studentas_ac63003b577b137ac6ad5b1fb176bd59a}\label{class_studentas_ac63003b577b137ac6ad5b1fb176bd59a} 
+std::\+istream \& {\bfseries operator$>$$>$} (std::\+istream \&is, \doxymbox{\hyperlink{class_studentas}{Studentas}} \&s)
+\item 
+\Hypertarget{class_studentas_a4062cbd3f4c44fac2063e38cfa00a8cf}\label{class_studentas_a4062cbd3f4c44fac2063e38cfa00a8cf} 
+std::\+ostream \& {\bfseries operator$<$$<$} (std::\+ostream \&os, const \doxymbox{\hyperlink{class_studentas}{Studentas}} \&s)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \doxymbox{\hyperlink{class_zmogus}{Zmogus}}}
+\begin{DoxyCompactItemize}
+\item 
+std::\+string {\bfseries vardas\_}
+\item 
+std::\+string {\bfseries pavarde\_}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Išvestinė klasė, sauganti studento įvertinimus. 
+
+\label{class_studentas_doc-func-members}
+\Hypertarget{class_studentas_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_studentas_ad2e8a624618a6d49415f348bf0052a98}\index{Studentas@{Studentas}!informacija@{informacija}}
+\index{informacija@{informacija}!Studentas@{Studentas}}
+\doxysubsubsection{\texorpdfstring{informacija()}{informacija()}}
+{\footnotesize\ttfamily \label{class_studentas_ad2e8a624618a6d49415f348bf0052a98} 
+void Studentas::\+informacija (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_zmogus}{Zmogus}}.
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+studentas.\+h\item 
+studentas.\+cpp\end{DoxyCompactItemize}
