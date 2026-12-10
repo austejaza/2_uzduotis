@@ -30,4 +30,7 @@ Testai parašyti `testai.cpp` faile naudojant `doctest`. Jie tikrina atskiras fu
    g++ -std=c++17 -Wall -Wextra testai.cpp studentas.cpp funkcijos.cpp -o testai.exe
 2. Paleiskite testus:
    ./testai.exe
+
+## Išvada
+`v2.0` versijoje sugeneruota Doxygen dokumentacija ir pridėti unit testai su `doctest`.
    
