@@ -1,0 +1,9 @@
+.vscode/
+output/
+*.exe
+*.o
+*.obj
+*.out
+studentai*.txt
+vargsiukai*.txt
+kietiakiai*.txt
