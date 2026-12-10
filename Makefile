@@ -1,14 +1,16 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -O3
+CXXFLAGS = -std=c++17 -O3 -Wall -Wextra
 
 TARGET = programa
+SRCS = main.cpp funkcijos.cpp studentas.cpp
 
-OBJS = main.cpp funkcijos.cpp studentas.cpp
+.PHONY: all clean
 
 all: $(TARGET)
 
-$(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(TARGET)
+$(TARGET): $(SRCS) studentas.h funkcijos.h
+	$(CXX) $(CXXFLAGS) $(SRCS) -o $(TARGET)
 
 clean:
-	cmd /c del /Q /F programa.exe 2>nul || exit 0
+	cmd /c if exist programa.exe del /Q /F programa.exe & if exist programa del /Q /F programa
+```[cite: 1, 2, 3, 5, 6, 9]
